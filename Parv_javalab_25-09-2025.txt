@@ -1,0 +1,94 @@
+1. Quadratic Roots
+
+import java.util.Scanner;
+
+class Quad 
+{
+    double a, b, c;
+
+    void input() 
+    {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter coefficients a, b, c:");
+        a = sc.nextDouble();
+        b = sc.nextDouble();
+        c = sc.nextDouble();
+    }
+
+    
+    void calcRoots() {
+        
+        double d = (b * b) - (4 * a * c);
+
+        if (d > 0) 
+        {
+            
+            double root1 = (-b + Math.sqrt(d)) / (2 * a);
+            double root2 = (-b - Math.sqrt(d)) / (2 * a);
+            System.out.println("Real and Distinct Roots:");
+            System.out.println("Root 1 = " + root1);
+            System.out.println("Root 2 = " + root2);
+        } 
+        else if (d == 0) 
+        {
+           
+            double root = -b / (2 * a);
+            System.out.println("Real and Equal Roots:");
+            System.out.println("Root = " + root);
+        } 
+        else 
+        {
+            
+            double real = -b / (2 * a);
+            double imag = Math.sqrt(-d) / (2 * a);
+            System.out.println("Complex Roots:");
+            System.out.println("Root 1 = " + real + " + " + imag + "i");
+            System.out.println("Root 2 = " + real + " - " + imag + "i");
+        }
+    }
+}
+
+class Quad_demo
+{
+    public static void main(String arg[]) 
+    {
+        
+        Quad quad = new Quad();
+
+        
+        quad.input();
+
+        
+        quad.calcRoots();
+    }
+}
+
+
+2. Volume of Box
+
+class Box
+{
+    double width;
+    double height;
+    double length;
+    Box(double w, double h, double l)
+    { width=w; height=h; length=l;}
+
+    double volume()
+    {
+        double volume_Box= (width*height*length);
+
+        return volume_Box;
+    }
+}
+class Box_demo {
+    
+    public static void main(String arg[])
+    {
+        Box b1= new Box(5,5,5);
+        Box b2= new Box(10,10,10);
+
+        System.out.println("Volume of box b1 is:"+b1.volume());
+        System.out.println("Volume of box b2 is:"+b2.volume());
+    }
+}
